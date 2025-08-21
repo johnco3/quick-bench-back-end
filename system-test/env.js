@@ -12,7 +12,7 @@ describe('check compiler version inside docker', function () {
             timeout: 60000,
             killSignal: 'SIGKILL'
         };
-        const result = await new Promise((resolve, reject) => exec(`docker run --rm -v ${__dirname}/env/version.cpp:/home/builder/bench-file.cpp -t fredtingaud/quick-bench:${version} /bin/bash -c "./build && ./run"`, options, (err, stdout, stderr) => {
+        const result = await new Promise((resolve, reject) => exec(`docker run --rm -v ${__dirname}/env/version.cpp:/home/builder/bench-file.cpp -t johnco3/quick-bench:${version} /bin/bash -c "./build && ./run"`, options, (err, stdout, stderr) => {
             if (err) {
                 reject(stderr);
             } else {
@@ -29,7 +29,7 @@ describe('check available flags', function () {
             timeout: 60000,
             killSignal: 'SIGKILL'
         };
-        const result = await new Promise((resolve, reject) => exec(`docker run --rm -t fredtingaud/quick-bench:${version} /bin/bash -c "./about-me"`, options, (err, stdout, stderr) => {
+        const result = await new Promise((resolve, reject) => exec(`docker run --rm -t johnco3/quick-bench:${version} /bin/bash -c "./about-me"`, options, (err, stdout, stderr) => {
             if (err) {
                 reject(stdout);
             } else {

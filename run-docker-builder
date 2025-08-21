@@ -106,7 +106,7 @@ else
     CONTAINER=$(docker create $ANNOTATE $MEMORY_LIMITS \
                               --cidfile="$CIDFILE" \
                               $ENV_PARAMS \
-               fredtingaud/quick-bench:"$COMPILER" /bin/bash -c "./$PREBUILD_COMMAND $FILE_NAME $PREBUILD_PARAMS $OPTIM $VERSION $ADDITIONAL_FLAGS && ./$BUILD_COMMAND $FILE_NAME $OPTIM $VERSION $ADDITIONAL_FLAGS"
+               johnco3/quick-bench:"$COMPILER" /bin/bash -c "./$PREBUILD_COMMAND $FILE_NAME $PREBUILD_PARAMS $OPTIM $VERSION $ADDITIONAL_FLAGS && ./$BUILD_COMMAND $FILE_NAME $OPTIM $VERSION $ADDITIONAL_FLAGS"
     )
     echo "$CONTAINER" > "$CONTAINERFILE"
     docker cp "$INFILE" "$CONTAINER":/home/builder/"$FILE_NAME"
