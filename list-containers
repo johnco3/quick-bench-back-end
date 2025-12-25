@@ -1,3 +1,3 @@
 #!/bin/bash
 
-docker images fredtingaud/quick-bench --format "{{.Tag}}"
+docker images johnco3/quick-bench --format "{{.Tag}}"

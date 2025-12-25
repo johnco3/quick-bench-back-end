@@ -47,3 +47,4 @@ obj
 *.sln
 *.njsproj
 
+.vscode/

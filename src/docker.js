@@ -2,14 +2,14 @@ import { exec } from 'child_process';
 import fetch from 'node-fetch';
 
 const getToken = async () => {
-    const response = await fetch('https://auth.docker.io/token?service=registry.docker.io&scope=repository:fredtingaud/quick-bench:pull');
+    const response = await fetch('https://auth.docker.io/token?service=registry.docker.io&scope=repository:johnco3/quick-bench:pull');
     const auth = await response.json();
     return auth['token'];
 };
 
 const getTags = async () => {
     const token = await getToken();
-    const response = await fetch('https://registry-1.docker.io/v2/fredtingaud/quick-bench/tags/list', {
+    const response = await fetch('https://registry-1.docker.io/v2/johnco3/quick-bench/tags/list', {
         method: "GET",
         headers: {
             "Authorization": `Bearer ${token}`,
@@ -95,7 +95,7 @@ function listContainers(target) {
 
 function loadOneContainer(container) {
     return new Promise((resolve, reject) => {
-        return exec('docker pull fredtingaud/quick-bench:' + container, {}, function (err, stdout, stderr) {
+        return exec('docker pull johnco3/quick-bench:' + container, {}, function (err, stdout, stderr) {
             if (err) {
                 reject(stderr);
             } else {
@@ -107,7 +107,7 @@ function loadOneContainer(container) {
 
 function deleteOneContainer(container) {
     return new Promise((resolve, reject) => {
-        return exec('docker rmi fredtingaud/quick-bench:' + container, {}, function (err, stdout, stderr) {
+        return exec('docker rmi johnco3/quick-bench:' + container, {}, function (err, stdout, stderr) {
             if (err) {
                 reject(stderr);
             } else {

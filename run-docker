@@ -90,7 +90,7 @@ else
     else
         BUILD_COMMAND=build
     fi
-    CONTAINER=$(docker create $ANNOTATE $MEMORY_LIMITS --cidfile="$CIDFILE" -t fredtingaud/quick-bench:"$COMPILER" /bin/bash -c "./$BUILD_COMMAND $OPTIM $VERSION $ADDITIONAL_FLAGS && $ANNOTATE_RECORD ./run $ANNOTATE_CMD")
+    CONTAINER=$(docker create $ANNOTATE $MEMORY_LIMITS --cidfile="$CIDFILE" -t johnco3/quick-bench:"$COMPILER" /bin/bash -c "./$BUILD_COMMAND $OPTIM $VERSION $ADDITIONAL_FLAGS && $ANNOTATE_RECORD ./run $ANNOTATE_CMD")
     echo "$CONTAINER" > "$CONTAINERFILE"
     docker cp "$INFILE" "$CONTAINER":/home/builder/bench-file.cpp
     eval $ANNOTATE_IN
